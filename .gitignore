@@ -1,0 +1,30 @@
+# Environnement virtuel
+venv/
+.venv/
+
+# Fichiers Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Modèles entraînés
+*.pkl
+api/model/
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Tests
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
