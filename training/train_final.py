@@ -2,10 +2,6 @@ import mlflow
 import mlflow.sklearn
 import numpy as np
 
-from sklearn.base import clone
-from sklearn.pipeline import Pipeline
-from sklearn.ensemble import RandomForestRegressor
-
 from sklearn.metrics import (
     mean_absolute_error,
     mean_squared_error,
@@ -17,9 +13,10 @@ from train_mlflow import (
     X_train,
     X_test,
     y_train,
-    y_test,
-    preprocessor
+    y_test
 )
+
+from modele import ESSAIS, creer_modele
 
 from lire_runs import recuperer_runs
 
@@ -33,15 +30,12 @@ if runs.empty:
 
 meilleur = runs.iloc[0]
 
-n_estimators = int(meilleur["params.n_estimators"])
+nom_essai = meilleur["tags.mlflow.runName"]
 
-depth = meilleur["params.max_depth"]
+reglages = ESSAIS[nom_essai]
 
-max_depth = None if str(depth) == "None" else int(depth)
-
-print("Meilleur essai :", meilleur["tags.mlflow.runName"])
-print("Nombre d'arbres :", n_estimators)
-print("Max depth :", max_depth)
+print("Meilleur essai :", nom_essai)
+print("Reglages :", reglages)
 
 
 # 2. Configuration MLflow
@@ -55,16 +49,7 @@ mlflow.set_experiment("smartcar-final")
 
 with mlflow.start_run(run_name="modele-final"):
 
-    model = Pipeline([
-        ("preprocessing", clone(preprocessor)),
-
-        ("model", RandomForestRegressor(
-            n_estimators=n_estimators,
-            max_depth=max_depth,
-            random_state=42,
-            n_jobs=2
-        ))
-    ])
+    model = creer_modele(**reglages)
 
     model.fit(X_train, y_train)
 
@@ -85,8 +70,8 @@ with mlflow.start_run(run_name="modele-final"):
     # 5. Enregistrer les parametres
 
     mlflow.log_params({
-        "n_estimators": n_estimators,
-        "max_depth": max_depth,
+        **reglages,
+        "source_run_name": nom_essai,
         "random_state": 42,
         "train_size": len(X_train),
         "test_size": len(X_test)
