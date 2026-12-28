@@ -1,5 +1,7 @@
 # ===== 1. Importer les bibliotheques =====
 
+import os
+
 from typing import Literal
 
 import mlflow
@@ -19,13 +21,20 @@ app = FastAPI(
 )
 
 
-# ===== 3. Charger le champion =====
+# ===== 3. Charger le champion une seule fois, au demarrage =====
 
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
+# Les adresses viennent des variables d'environnement : le meme code
+# fonctionne sur le poste, dans un conteneur, avec Compose et Kubernetes.
 
-model = mlflow.sklearn.load_model(
-    "models:/smartcar-model@champion"
-)
+TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db")
+
+MODEL_URI = os.getenv("MODEL_URI", "models:/smartcar-model@champion")
+
+mlflow.set_tracking_uri(TRACKING_URI)
+
+model = mlflow.sklearn.load_model(MODEL_URI)
+
+print(f"Modele charge depuis : {MODEL_URI}")
 
 
 # ===== 4. Valider les donnees =====
