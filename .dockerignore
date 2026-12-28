@@ -1,0 +1,16 @@
+.git/
+.github/
+venv/
+.venv/
+mlruns/
+mlartifacts/
+mlflow.db
+model.pkl
+notebooks/
+docs/
+jenkins/
+k8s/
+.pytest_cache/
+**/__pycache__/
+.env
+.env.*
