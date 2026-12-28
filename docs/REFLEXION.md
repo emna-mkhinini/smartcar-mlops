@@ -119,3 +119,37 @@ le nouveau champion.
 
 Le code de l'API et celui des applications
 clientes restent inchanges.
+## Amelioration du modele : essais 4 et 5
+
+### Pourquoi les essais 1 a 3 plafonnent a R2 = 0.35 ?
+
+La colonne name contient 1491 noms differents.
+Avec OneHotEncoder, chaque nom devient une categorie isolee :
+un nom absent de l'entrainement n'apporte aucune information,
+meme si la marque est connue.
+
+### Qu'est-ce qui a change ?
+
+- Le nom est decoupe en mots avec CountVectorizer :
+  « Maruti Swift VDI » donne maruti, swift, vdi.
+  Le modele reconnait donc la marque d'une voiture jamais vue.
+- Le modele apprend log(prix), car quelques voitures
+  sont beaucoup plus cheres que les autres.
+- L'essai 5 remplace Random Forest par Extra Trees.
+
+| Essai | MAE validation | R2 validation |
+|---|---:|---:|
+| 3 | 156462.56 | 0.349 |
+| 4 | 118556.32 | 0.480 |
+| 5 | 114671.64 | 0.506 |
+
+Le nouveau champion est l'essai 5.
+Sur le test : MAE 110783 INR et R2 0.683
+(essai 3 : MAE 150061 INR et R2 0.513).
+
+### Limites
+
+- Les erreurs restent fortes sur les voitures de luxe, trop rares.
+- Le R2 varie beaucoup selon le decoupage (0.51 en validation,
+  0.68 en test) : quelques voitures tres cheres suffisent a le changer.
+- Les donnees s'arretent en 2020 et concernent le marche indien.
