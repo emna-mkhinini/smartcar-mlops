@@ -14,3 +14,10 @@ Nombre de colonnes : 8
 Variable cible : selling_price
 Devise : INR
 
+## Licence des données
+
+Open Database License (ODbL) :
+https://opendatacommons.org/licenses/odbl/1.0/
+
+Database Contents License (DbCL) :
+https://opendatacommons.org/licenses/dbcl/1.0/
