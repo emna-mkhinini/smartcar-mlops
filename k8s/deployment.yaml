@@ -47,6 +47,11 @@ spec:
               path: /health
               port: 8000
             periodSeconds: 10
+          requete
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
           resources:
             requests:
               cpu: 100m
