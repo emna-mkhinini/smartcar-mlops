@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smartcar-api
+  namespace: smartcar
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: smartcar-api
+  # Mise a jour sans coupure : toujours 2 Pods prets
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: smartcar-api
+    spec:
+      containers:
+        - name: api
+          image: smartcar-api:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: smartcar-config
+          # Demarrage : jusqu'a 2 minutes pour charger le modele
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+            failureThreshold: 24
+          # Pret a recevoir du trafic ?
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+          # Toujours en vie ? sinon redemarrer
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
