@@ -40,16 +40,6 @@ docker compose -f docker/docker-compose.yml up -d --build
 | API (Swagger) | http://localhost:8000/docs |
 | MLflow | http://localhost:5000 |
 
-Arrêter : `docker compose -f docker/docker-compose.yml down`
-(ajouter `-v` efface aussi les runs et le Registry).
-
-## L'API
-
-| Route | Rôle |
-|---|---|
-| `GET /health` | `{"status": "ok"}` |
-| `POST /predict` | prix estimé en INR ; 422 si une donnée est invalide |
-
 
 [Vehicle Dataset from CarDekho](https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset-from-cardekho)
 (Kaggle) : 4340 annonces, 3577 après suppression des doublons, 7 variables,
