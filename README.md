@@ -50,19 +50,6 @@ Arrêter : `docker compose -f docker/docker-compose.yml down`
 | `GET /health` | `{"status": "ok"}` |
 | `POST /predict` | prix estimé en INR ; 422 si une donnée est invalide |
 
-```json
-{
-  "name": "Hyundai Verna",
-  "year": 2018,
-  "km_driven": 65000,
-  "fuel": "Diesel",
-  "seller_type": "Individual",
-  "transmission": "Manual",
-  "owner": "First Owner"
-}
-```
-
-## Données
 
 [Vehicle Dataset from CarDekho](https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset-from-cardekho)
 (Kaggle) : 4340 annonces, 3577 après suppression des doublons, 7 variables,
