@@ -5,8 +5,7 @@
 Prédire le prix de vente d'une voiture d'occasion à partir de ses
 caractéristiques, avec une chaîne MLOps complète : du modèle au déploiement.
 
-- Module : MLOps, École Polytechnique de Sousse, 2026-2027
-- Enseignant : Bilel Amdouni
+
 - Binôme : Emna Mkhinini et Ines Hmila
 
 ## La chaîne
@@ -144,72 +143,3 @@ kubectl apply -f k8s/
 kubectl rollout status deployment/smartcar-api -n smartcar
 minikube service smartcar-api -n smartcar --url
 ```
-
-Mise à jour sans coupure (2 Pods prêts en permanence), puis retour arrière :
-
-```powershell
-docker build -f docker/Dockerfile -t smartcar-api:1.1 .
-minikube image load smartcar-api:1.1
-kubectl set image deployment/smartcar-api api=smartcar-api:1.1 -n smartcar
-kubectl rollout undo deployment/smartcar-api -n smartcar
-```
-
-## Arborescence
-
-```text
-smartcar-mlops/
-├── README.md                     carte du projet
-├── .gitignore                    fichiers exclus de Git
-├── .dockerignore                 fichiers exclus de l'image
-├── requirements.txt              dépendances de l'API
-├── requirements-dev.txt          dépendances de test
-├── requirements-tp1.txt          environnement des premiers essais
-├── requirements-tp3.txt          environnement des essais MLflow
-├── pytest.ini                    configuration de pytest
-├── Jenkinsfile                   pipeline Jenkins
-├── .github/workflows/
-│   └── ci.yml                    pipeline GitHub Actions
-├── data/
-│   ├── README.md                 source et licence des données
-│   └── car_data.csv              jeu de données
-├── notebooks/
-│   └── car_model.ipynb           premier modèle
-├── training/
-│   ├── modele.py                 données, essais et modèles
-│   ├── train_mlflow.py           entraînement suivi par MLflow
-│   ├── train_autolog.py          suivi automatique (autolog)
-│   ├── lire_runs.py              lire et comparer les runs
-│   └── train_final.py            évaluation finale sur le test
-├── registry/
-│   ├── register_model.py         enregistre le meilleur run
-│   ├── enregistrer_modele.py     enregistre sur le serveur MLflow
-│   ├── enregistrer_local.py      enregistre en local, sans serveur
-│   ├── deplacer_alias.py         déplace l'alias champion
-│   ├── load_champion.py          charge le modèle champion
-│   ├── charger_modele.py         charge le modèle d'un run
-│   └── exporter_modele.py        exporte le champion vers api/model
-├── api/
-│   ├── app.py                    API FastAPI (/health, /predict)
-│   └── model/                    modèle exporté (généré, hors Git)
-├── tests/
-│   ├── test_api.py               tests d'une API déjà lancée
-│   └── test_ci.py                tests lancés par la CI
-├── ci/
-│   ├── entrainer_ci.py           entraînement dans la CI
-│   └── tester_image.py           test de l'API dans le conteneur
-├── docker/
-│   ├── Dockerfile                image de l'API
-│   └── docker-compose.yml        API, MLflow et entraînement
-├── jenkins/                      serveur Jenkins (image, plugins)
-├── k8s/
-│   ├── configmap.yaml            configuration
-│   ├── deployment.yaml           réplicas, sondes, ressources
-│   └── service.yaml              adresse stable
-└── docs/
-    └── REFLEXION.md              réflexion sur les essais
-```
-
-Les données sont réelles (Kaggle) : il n'y a donc pas de `generate_data.py`.
-
-Jamais dans Git : `venv/`, `mlruns/`, `mlflow.db`, `api/model/`, et tout jeton
-ou mot de passe.
