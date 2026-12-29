@@ -5,12 +5,6 @@
 Projet MLOps de prédiction du prix des voitures
 d'occasion à l'aide du Machine Learning.
 
-## Informations
-
-- Module : MLOps
-- Établissement : École Polytechnique de Sousse
-- Enseignant : Bilel Amdouni
-- Année universitaire : 2026-2027
 
 ## Dataset
 
@@ -43,24 +37,3 @@ Fichier : data/car_data.csv
 
 Meilleur modèle : Essai 3 selon le MAE.
 
-## Chaîne MLOps
-
-Dataset -> Machine Learning -> MLflow
--> Model Registry -> FastAPI -> Docker
--> CI/CD -> Kubernetes
-
-## Technologies
-
-Python, Scikit-learn, Git, GitHub, MLflow,
-FastAPI, Docker, GitHub Actions, Jenkins
-et Kubernetes.
-
-## Avancement
-
-- [x] TP1 : Machine Learning
-- [ ] TP2 : Git et GitHub
-- [ ] TP3 : MLflow
-- [ ] TP4 : Registry et FastAPI
-- [ ] TP5 : Docker et Docker Compose
-- [ ] TP6 : CI/CD
-- [ ] TP7 : Kubernetes
