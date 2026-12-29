@@ -1,6 +1,13 @@
+import sys
+
+from pathlib import Path
+
 import mlflow
 import mlflow.sklearn
 import pandas as pd
+
+# lire_runs.py est dans training/
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "training"))
 
 from lire_runs import recuperer_runs
 
