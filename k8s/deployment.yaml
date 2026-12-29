@@ -47,7 +47,6 @@ spec:
               path: /health
               port: 8000
             periodSeconds: 10
-          requete
           lifecycle:
             preStop:
               exec:
